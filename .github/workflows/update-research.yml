@@ -1,0 +1,45 @@
+name: Update Onuky Adolfivny OSINT Archive
+
+on:
+  schedule:
+    # Каждый понедельник в 06:00 UTC (08:00/09:00 по Киеву)
+    - cron: "0 6 * * 1"
+  workflow_dispatch: # Можно запустить вручную кнопкой Run workflow
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Collect new articles from ArmyInform
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: "gemini-3.5-flash-lite"
+        run: python collect_onuky.py --json-out data/operations.json --md-out research.md
+
+      - name: Commit and push updated archive if changed
+        run: |
+          if git diff --quiet data/operations.json research.md 2>/dev/null && \
+             [ -z "$(git ls-files --others --exclude-standard data/operations.json research.md)" ]; then
+            echo "Новых публикаций нет — коммит не требуется."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/operations.json research.md
+          git commit -m "chore(data): update Onuky Adolfivny archive"
+          git push

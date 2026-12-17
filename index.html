@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ОНУКИ АДОЛЬФІВНИ · 2-й механізований батальйон 66 ОМБр</title>
+  <meta name="description" content="2-й механізований батальйон «Онуки Адольфівни» 66 ОМБр ім. князя Мстислава Хороброго. Лиманський напрямок. Верифікована хроніка операцій.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="На початок сторінки">
+        <img src="./assets/chevron-onuky.png" alt="" class="brand-chevron" width="28" height="28">
+        <span class="brand-text mono tabular">2 МБ · 66 ОМБр</span>
+      </a>
+      <nav class="site-nav" aria-label="Навігація по розділах">
+        <a href="#history" data-nav="history">Історія</a>
+        <a href="#operations" data-nav="operations">Операції</a>
+        <a href="#chronicle" data-nav="chronicle">Хроніка</a>
+        <a href="#join" data-nav="join" class="nav-cta">Долучитися</a>
+      </nav>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Відкрити меню">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        <span>Меню</span>
+      </button>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <div class="container mobile-nav-inner">
+        <a href="#history">Історія та символ</a>
+        <a href="#operations">Ключові операції</a>
+        <a href="#chronicle">Повна хроніка</a>
+        <a href="#join">Підтримати / Долучитися</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. Hero (100svh) -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="./assets/ops/op-03.webp" alt="" class="hero-bg-img" id="hero-parallax-img">
+        <div class="hero-vignette"></div>
+        <div class="hero-grid-overlay"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-chevrons reveal">
+          <button type="button" class="chevron-btn" data-lightbox-src="./assets/chevron-66.svg" data-lightbox-caption="Нарукавний знак 66 окремої механізованої бригади імені князя Мстислава Хороброго" aria-label="Збільшити шеврон 66 ОМБр">
+            <img src="./assets/chevron-66.svg" alt="Шеврон 66 ОМБр ім. князя Мстислава Хороброго" class="chevron-img">
+          </button>
+          <span class="chevron-divider" aria-hidden="true"></span>
+          <button type="button" class="chevron-btn" data-lightbox-src="./assets/chevron-onuky.png" data-lightbox-caption="Нарукавний знак 2-го механізованого батальйону «Онуки Адольфівни»" aria-label="Збільшити шеврон батальйону Онуки Адольфівни">
+            <img src="./assets/chevron-onuky.png" alt="Шеврон батальйону Онуки Адольфівни" class="chevron-img">
+          </button>
+        </div>
+
+        <div class="hero-main">
+          <p class="hero-kicker mono tabular reveal">2-й механізований батальйон · 66 ОМБр ім. князя Мстислава Хороброго</p>
+          <h1 id="hero-title" class="hero-title reveal">ОНУКИ АДОЛЬФІВНИ</h1>
+          <p class="hero-subtitle reveal">
+            2-й механізований батальйон · 66 ОМБр ім. князя Мстислава Хороброго · Лиманський напрямок
+          </p>
+          <div class="hero-actions reveal">
+            <a href="#operations" class="btn btn-primary">
+              <span>Ключові операції</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#chronicle" class="btn btn-secondary">Хроніка роботи</a>
+          </div>
+        </div>
+
+        <div class="hero-stats reveal" aria-label="Зведені дані архіву">
+          <div class="stat-cell">
+            <span class="stat-label mono">Публікацій в архіві</span>
+            <strong class="stat-value mono tabular" id="stat-total" data-count-target="17">17</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label mono">Ключовий напрямок</span>
+            <strong class="stat-value">Лиманський</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label mono">Останнє оновлення</span>
+            <strong class="stat-value mono tabular" id="stat-updated">2026-12-17</strong>
+          </div>
+          <div class="stat-cell">
+            <span class="stat-label mono">Першоджерело</span>
+            <strong class="stat-value">
+              <a href="https://armyinform.com.ua/tag/onuky-adolfivny/" target="_blank" rel="noopener noreferrer" class="inline-link">
+                <span>АрміяInform (CC BY 4.0)</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Історія та символ -->
+    <section id="history" class="section section-history" aria-labelledby="history-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono tabular">01 // ІСТОРІЯ ТА СИМВОЛ</span>
+          <h2 id="history-title" class="section-title">Портрет, що став талісманом</h2>
+        </div>
+
+        <div class="history-layout">
+          <div class="history-media reveal">
+            <div class="history-chevron-showcase">
+              <button type="button" class="media-zoom-btn" data-lightbox-src="./assets/chevron-onuky.png" data-lightbox-caption="Нарукавний знак 2-го механізованого батальйону «Онуки Адольфівни»" aria-label="Відкрити шеврон у повному розмірі">
+                <img src="./assets/chevron-onuky.png" alt="Шеврон батальйону «Онуки Адольфівни»" class="history-chevron-img">
+              </button>
+              <span class="media-caption mono">Офіційний шеврон 2-го механізованого батальйону</span>
+            </div>
+
+            <figure class="portrait-figure">
+              <button type="button" class="media-zoom-btn portrait-zoom" data-lightbox-src="./assets/ops/op-05.webp" data-lightbox-caption="Портрет Ганни Адольфівни — талісман батальйону. Фото: АрміяInform (CC BY 4.0)" aria-label="Збільшити фото портрета Ганни Адольфівни">
+                <img src="./assets/ops/op-05.webp" alt="Портрет Ганни Адольфівни на КСП батальйону" class="portrait-img" loading="lazy">
+              </button>
+              <figcaption class="portrait-caption">
+                <span>Портрет Ганни Адольфівни, який став символом батальйону.</span>
+                <span class="attribution">
+                  Фото: <a href="https://armyinform.com.ua/2026/09/04/portret-shho-stav-talismanom-bataljon-%c2%abonuky-adolfivny%c2%bb-rozkryv-tayemnyczyu-svoyeyi-nazvy/" target="_blank" rel="noopener noreferrer">АрміяInform (CC BY 4.0)</a>
+                </span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="history-editorial reveal">
+            <p class="editorial-lead">
+              Історія назви батальйону почалася тоді, коли його нинішній командир Юрій на позивний «Юдж» служив ще в іншому підрозділі, а КСП розташовувалося в єдиному на все село вцілілому будинку.
+            </p>
+            <p>
+              Мальовнича оселя ззовні була розписана українськими орнаментами, а всередині зберігала дух традиційного побуту. Коли внаслідок чергового ворожого обстрілу будинок зазнав критичних пошкоджень, тоді ще лейтенант «Юдж» забрав із собою як особистий талісман портрет жінки, що висів на стіні.
+            </p>
+            <p>
+              Згодом командир розшукав власників оселі, які виїхали після початку повномасштабного вторгнення, і дізнався ім’я жінки — <strong>Ганна Адольфівна</strong>. На знак поваги до її відданості українським народним традиціям управління батальйону почало називати себе «онуками Адольфівни».
+            </p>
+            <p>
+              Коли «Юдж» перейшов до 2-го механізованого батальйону 66 ОМБр, він приніс цей символ із собою — і портрет став невід’ємною частиною бойової традиції та нагородних шевронів підрозділу.
+            </p>
+            <div class="history-meta-bar">
+              <a href="https://armyinform.com.ua/2026/09/04/portret-shho-stav-talismanom-bataljon-%c2%abonuky-adolfivny%c2%bb-rozkryv-tayemnyczyu-svoyeyi-nazvy/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                <span>Читати репортаж АрміяInform (04.09.2026)</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Ключові операції (Bento/Editorial) -->
+    <section id="operations" class="section section-operations" aria-labelledby="operations-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono tabular">02 // КЛЮЧОВІ ОПЕРАЦІЇ</span>
+          <div class="section-header-row">
+            <h2 id="operations-title" class="section-title">Бойові епізоди підрозділу</h2>
+            <p class="section-subtitle">Натисніть на будь-яку операцію, щоб відкрити повне досьє з галереєю кадрів, цитатами та вижимкою репортажу.</p>
+          </div>
+        </div>
+
+        <div class="bento-grid" id="key-operations-grid">
+          <!-- Populated dynamically from data/operations.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Повна хроніка -->
+    <section id="chronicle" class="section section-chronicle" aria-labelledby="chronicle-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono tabular">03 // ПОВНА ХРОНІКА</span>
+          <div class="section-header-row">
+            <h2 id="chronicle-title" class="section-title">Архів усіх публікацій</h2>
+            <p class="section-subtitle">Усі матеріали про роботу батальйону на Лиманському напрямку з відкритого архіву АрміяInform.</p>
+          </div>
+        </div>
+
+        <div class="chronicle-controls reveal">
+          <div class="search-box">
+            <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" id="chronicle-search" class="search-input" placeholder="Пошук за локацією або текстом (Вівальді, Шандриголове, Жеребець...)" aria-label="Пошук у хроніці">
+          </div>
+          <div class="filter-pills" id="role-filters" role="group" aria-label="Фільтр за ролями">
+            <!-- Populated dynamically -->
+          </div>
+          <div class="chronicle-count mono tabular" id="chronicle-count">Знайдено: 17 з 17</div>
+        </div>
+
+        <div class="chronicle-list" id="chronicle-list">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Підтримати / Долучитися -->
+    <section id="join" class="section section-join" aria-labelledby="join-title">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-index mono tabular">04 // КОНТАКТИ ТА ПІДТРИМКА</span>
+          <h2 id="join-title" class="section-title">Долучитися та підтримати</h2>
+        </div>
+
+        <div class="join-grid">
+          <article class="join-card reveal">
+            <div class="join-card-head">
+              <span class="mono join-tag">РЕКРУТИНГ</span>
+              <h3>Служба у 2-му механізованому батальйоні</h3>
+            </div>
+            <p id="recruiting-note">Офіційний контакт рекрутингового центру 66 ОМБр</p>
+            <div id="recruiting-action" class="join-action"></div>
+          </article>
+
+          <article class="join-card reveal">
+            <div class="join-card-head">
+              <span class="mono join-tag">ПІДТРИМКА ТА РЕСУРСИ</span>
+              <h3>Офіційні канали та верифіковані збори</h3>
+            </div>
+            <p id="support-note">Реквізити публікуються виключно після верифікації командуванням батальйону</p>
+            <div id="support-action" class="join-action"></div>
+            <ul class="socials-list" id="socials-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="./assets/chevron-66.svg" alt="" width="24" height="28">
+        <img src="./assets/chevron-onuky.png" alt="" width="26" height="26">
+        <div>
+          <strong>2-й механізований батальйон «Онуки Адольфівни»</strong>
+          <span class="footer-sub">66 ОМБр ім. князя Мстислава Хороброго · Лиманський напрямок</span>
+        </div>
+      </div>
+      <div class="footer-meta mono">
+        <span>Матеріали та фото: <a href="https://armyinform.com.ua/tag/onuky-adolfivny/" target="_blank" rel="noopener noreferrer">АрміяInform (CC BY 4.0)</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Dossier Drawer -->
+  <div class="drawer-backdrop" id="dossier-drawer" hidden aria-hidden="true">
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <header class="drawer-header">
+        <div class="drawer-header-meta">
+          <span class="mono tabular" id="drawer-date"></span>
+          <span class="drawer-badge mono" id="drawer-direction"></span>
+        </div>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Закрити досьє (Esc)">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+
+      <div class="drawer-body" id="drawer-body">
+        <h2 id="drawer-title" class="drawer-title"></h2>
+        <div class="drawer-tags" id="drawer-tags"></div>
+
+        <div class="drawer-gallery" id="drawer-gallery"></div>
+
+        <blockquote class="drawer-quote" id="drawer-quote"></blockquote>
+
+        <div class="drawer-section" id="drawer-facts-wrap">
+          <h3 class="drawer-section-label mono">Ключові факти</h3>
+          <ol class="drawer-facts" id="drawer-facts"></ol>
+        </div>
+
+        <div class="drawer-section" id="drawer-text-wrap">
+          <h3 class="drawer-section-label mono">Вижимка репортажу</h3>
+          <div class="drawer-text" id="drawer-text"></div>
+        </div>
+      </div>
+
+      <footer class="drawer-footer">
+        <div class="drawer-nav-btns">
+          <button type="button" class="btn btn-secondary btn-sm" id="drawer-prev">← Попередня</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="drawer-next">Наступна →</button>
+        </div>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" id="drawer-source-link">
+          <span>Джерело АрміяInform</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-label="Перегляд зображення">
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Закрити перегляд (Esc)">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img src="" alt="" id="lightbox-img" class="lightbox-img">
+      <figcaption id="lightbox-caption" class="lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
